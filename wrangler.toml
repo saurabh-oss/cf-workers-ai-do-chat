@@ -1,0 +1,26 @@
+name = "workers-ai-do-chat"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[durable_objects]
+bindings = [
+  { name = "SESSION_DO", class_name = "SessionDurableObject" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SessionDurableObject"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "workers_ai_chat"
+# database_id is set automatically by the Deploy button.
+# For manual deploy: run `wrangler d1 create workers_ai_chat` and paste the id here.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[observability]
+enabled = true

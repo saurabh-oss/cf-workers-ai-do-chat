@@ -1,0 +1,16 @@
+{
+  "name": "cf-workers-ai-do-chat",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 execute workers_ai_chat --local --file=./schema.sql",
+    "migrate:remote": "wrangler d1 execute workers_ai_chat --file=./schema.sql"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250525.0",
+    "typescript": "^5.5.2",
+    "wrangler": "^4.0.0"
+  }
+}
